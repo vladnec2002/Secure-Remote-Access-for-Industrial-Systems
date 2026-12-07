@@ -1,0 +1,4 @@
+Capturing on 'Adapter for loopback traffic capture'
+File: docs/evidence/wireshark-02/ssi-local.pcapng
+Packets: 1 Packets: 104 Packets: 134 Packets: 139 Packets captured: 139
+Packets received/dropped on interface 'Adapter for loopback traffic capture': 139/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

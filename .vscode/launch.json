@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Interfata web", "type": "debugpy", "request": "launch", "module": "isra.web", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Gateway TCP :5000", "type": "debugpy", "request": "launch", "module": "isra.server", "args": ["--mode", "plain"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Gateway TLS :5443", "type": "debugpy", "request": "launch", "module": "isra.server", "args": ["--mode", "tls"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Client TLS status", "type": "debugpy", "request": "launch", "module": "isra.client", "args": ["--mode", "tls", "status"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Demonstratie completa", "type": "debugpy", "request": "launch", "module": "isra.demo", "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ],
+  "compounds": [{"name": "Ambele gateway-uri", "configurations": ["Gateway TCP :5000", "Gateway TLS :5443"], "stopAll": true}]
+}

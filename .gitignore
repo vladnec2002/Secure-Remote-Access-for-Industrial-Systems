@@ -1,0 +1,63 @@
+# Python
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Tests and caches
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# PKI and private keys
+/certs/
+/certs-v2/
+*.key
+*.pem
+*.p12
+*.pfx
+*.keys
+*.keylog
+*.keylogfile
+sslkeylog*
+
+# Secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Audit and captures
+/audit/
+*.log
+/run-wireshark.json
+*.pcap
+*.pcapng
+*.cap
+/docs/evidence/wireshark-01/
+!/docs/evidence/wireshark-02/ssi-local.pcapng
+
+# IDE and OS
+.idea/
+*.code-workspace
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

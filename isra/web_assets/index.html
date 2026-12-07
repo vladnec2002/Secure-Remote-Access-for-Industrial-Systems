@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="lab-token" content="__LAB_TOKEN__">
+  <title>SSI · Consolă operațională</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#panou"><span class="brand-mark">S</span><span>SSI<span class="brand-sub">Industrial secure access</span></span></a>
+  <div class="nav-caption">OPERAȚIUNI</div>
+  <nav aria-label="Navigare principală">
+    <button class="nav-item active" data-view="panou" aria-current="page"><span class="nav-icon">▦</span>Panou de control</button>
+    <button class="nav-item" data-view="securitate"><span class="nav-icon">◇</span>Securitate</button>
+    <button class="nav-item" data-view="ghid"><span class="nav-icon">?</span>Documentație</button>
+  </nav>
+  <div class="sidebar-note"><span class="small-tag">MEDIU LOCAL · SIMULARE</span><p>Gateway industrial<br>127.0.0.1</p><span>TCP 5000 · TLS 5443</span></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><span>Industrial Secure Remote Access</span><span id="connection" class="status-tag">Conectare…</span></header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">INDUSTRIAL ACCESS CONSOLE</p><h1 id="page-title">Panou de control</h1><p id="page-subtitle">Monitorizare proces și controlul accesului la gateway.</p></div><button id="lifecycle" class="button primary" disabled>Pornește gateway-urile</button></div>
+    <div id="notice" class="notice" role="status" aria-live="polite">Gateway-uri offline. Pornește conexiunile pentru a încărca telemetria.</div>
+    <section id="view-panou">
+      <div class="section-top"><h2>Procesul industrial</h2><label class="live"><input id="live" type="checkbox" checked> Actualizare live</label></div>
+      <div class="process-grid">
+        <article class="process-card" id="card-plain">
+          <div class="card-heading"><div><span class="channel-tag plain">TCP</span><h2>În clar</h2></div><span class="port">Port 5000</span></div>
+          <p class="card-description">Fără autentificare sau criptare.</p>
+          <div class="metrics"><div><span>Pompă</span><strong id="plain-pump">—</strong></div><div><span>Temperatură</span><strong id="plain-temp">—</strong></div><div><span>Presiune</span><strong id="plain-pressure">—</strong></div></div>
+          <svg id="plain-chart" class="chart" viewBox="0 0 480 96" role="img" aria-label="Evoluția temperaturii și presiunii TCP"></svg>
+          <div class="legend"><span>Temperatură °C</span><span>Presiune bar</span><small>Ultimele 60 citiri</small></div>
+          <p id="plain-note" class="reading-note">În așteptarea primei citiri.</p>
+        </article>
+        <article class="process-card" id="card-tls">
+          <div class="card-heading"><div><span class="channel-tag tls">TLS</span><h2>Securizat</h2></div><span class="port">Port 5443</span></div>
+          <p class="card-description">TLS 1.3 cu certificate pentru ambele părți.</p>
+          <div class="metrics"><div><span>Pompă</span><strong id="tls-pump">—</strong></div><div><span>Temperatură</span><strong id="tls-temp">—</strong></div><div><span>Presiune</span><strong id="tls-pressure">—</strong></div></div>
+          <svg id="tls-chart" class="chart" viewBox="0 0 480 96" role="img" aria-label="Evoluția temperaturii și presiunii TLS"></svg>
+          <div class="legend"><span>Temperatură °C</span><span>Presiune bar</span><small>Ultimele 60 citiri</small></div>
+          <p id="tls-note" class="reading-note">În așteptarea primei citiri.</p>
+        </article>
+      </div>
+      <section class="control-box">
+        <div><h2>Control proces</h2><p>Canalul selectat determină destinația comenzii.</p></div>
+        <div class="control-row"><div class="segmented" role="group" aria-label="Canal pentru comenzi"><button id="mode-tls" class="selected" aria-pressed="true">TLS securizat</button><button id="mode-plain" aria-pressed="false">TCP în clar</button></div><div class="pump-actions"><button class="button primary" id="pump-on" data-running>Pornește pompa</button><button class="button" id="pump-off" data-running>Oprește pompa</button><button class="button text-button" id="read" data-running>Citește starea</button></div></div>
+        <p class="helper">Citire manuală: actualizează telemetria ambelor canale, fără modificarea stării pompelor.</p>
+      </section>
+      <section class="demo-box"><div><span class="eyebrow">ANALIZĂ DE CONEXIUNE</span><h2>Validare TCP / TLS</h2><p>Compară controlul procesului și respingerea accesului fără certificat. Analiza execută comenzi de pornire și oprire pe ambele canale.</p><small>Captură loopback · tcp port 5000 or tcp port 5443</small></div><button class="button dark" id="demo" data-running>Rulează analiza</button></section>
+      <section id="demo-results" class="panel" hidden><div class="section-top"><h2>Rezultatele analizei</h2><span class="status-tag">Verificare finalizată</span></div><div id="demo-summary" class="result-grid"></div><details><summary>Corelare fluxuri Wireshark</summary><pre id="demo-flows"></pre></details></section>
+      <details class="panel advanced"><summary>Opțiuni avansate <span>Identitate, comenzi JSON și detalii TLS</span></summary>
+        <div class="advanced-grid"><div><label for="identity">Identitate client TLS</label><select id="identity"><option value="operator">Operator</option><option value="viewer">Viewer · citire</option><option value="demo-viewer">Client de verificare</option></select><p class="helper">Operator: citire și control. Viewer: citire. Permisiunile sunt aplicate de gateway.</p><p id="certificate" class="helper">Certificat: —</p><p id="transport" class="helper">Sesiune TLS: —</p><button class="button" id="inject" data-running>Verifică accesul fără certificat</button></div>
+        <div><label for="json">Mesaj JSON pentru canalul selectat</label><textarea id="json" rows="3" spellcheck="false">{"command":"get_status"}</textarea><div class="button-row"><button class="button" id="send-json" data-running>Trimite mesajul</button><button class="button" id="oversize" data-running>Testează limita</button></div><p class="helper">Limita este 4096 octeți. Comenzile invalide sunt respinse.</p></div></div>
+      </details>
+    </section>
+    <section id="view-securitate" hidden>
+      <div class="security-intro panel"><h2>Validarea politicilor de acces</h2><p>Autentificare mutuală, autorizare pe roluri și revocare X.509.</p><div class="button-row"><button class="button primary" data-action="professor" data-running>Validare completă</button><button class="button" data-action="rbac" data-running>Verificare RBAC</button><button class="button" data-action="revocation" data-running>Verificare revocare</button><button class="button" data-action="tests">Diagnostic sistem</button></div><p class="helper">Validarea completă execută comenzi de control. Revocarea afectează exclusiv certificatul clientului de verificare.</p></div>
+      <details class="panel"><summary>Administrare certificate <span>Reînnoire și listă de revocări</span></summary><p class="helper">Reînnoirea păstrează certificatele vechi. Alege identitatea din opțiunile avansate ale panoului.</p><div class="button-row"><button class="button" id="renew">Reînnoiește identitatea selectată</button><button class="button" data-action="crl">Actualizează CRL</button></div></details>
+      <section class="panel"><div class="section-top"><h2>Evenimente de securitate</h2><label class="live"><input id="filter-events" type="checkbox" checked> Doar evenimente importante</label></div><div class="table-wrap"><table><thead><tr><th>Ora</th><th>Canal</th><th>Identitate</th><th>Eveniment</th><th>Rezultat</th></tr></thead><tbody id="events"><tr><td colspan="5">Niciun eveniment în sesiunea curentă.</td></tr></tbody></table></div><p class="helper">Jurnal complet local: audit/web.jsonl</p></section>
+    </section>
+    <section id="view-ghid" hidden>
+      <div class="guide-grid"><article class="panel"><span class="eyebrow">OPERARE</span><h2>Conexiune și control</h2><ol><li>Selectează <strong>Pornește gateway-urile</strong>.</li><li>Alege canalul TLS sau TCP pentru comenzi.</li><li>Monitorizează temperatura, presiunea și starea pompei.</li><li>Folosește <strong>Citește starea</strong> pentru actualizarea manuală a ambelor canale.</li><li>Selectează <strong>Rulează analiza</strong> pentru validarea comparativă TCP / TLS.</li></ol></article><article class="panel"><span class="eyebrow">DIAGNOSTIC REȚEA</span><h2>Captură și corelare</h2><p>Selectează adaptorul loopback în Wireshark și pornește captura înaintea analizei.</p><code>tcp port 5000 or tcp port 5443</code><p>Follow TCP Stream permite inspectarea JSON pe TCP. Pe TLS, datele sunt criptate. Corelează conexiunile folosind porturile sursă din rezultatul analizei.</p></article></div>
+      <div class="panel"><h2>Configurație operațională</h2><p>Consola HTTP locală controlează conexiunile Python către gateway-uri: TCP pe 5000 și TLS 1.3 cu mTLS pe 5443. Mediul utilizează exclusiv procese simulate.</p><p>Închiderea tabului nu oprește serverul. „Oprește gateway-urile” eliberează porturile 5000 și 5443. Pentru închiderea completă, folosește Ctrl+C în fereastra de pornire.</p><p>Certificatele pot fi reînnoite din Securitate. Rotația păstrează versiunile anterioare.</p></div>
+    </section>
+    <details class="panel raw-result"><summary>Ultimul răspuns tehnic <span>JSON și rezultate detaliate</span></summary><pre id="result">Nicio comandă executată.</pre></details>
+    <footer>SSI · Industrial Access Console <span>TLS 1.3 · mTLS · RBAC · X.509</span></footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,383 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "mode": "plain",
+      "phase": "legitimate_on",
+      "intended_command": {
+        "command": "set_pump",
+        "value": true
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": true,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        }
+      },
+      "transport": {
+        "mode": "plain",
+        "port": 5000,
+        "tls": null,
+        "cipher": null
+      },
+      "connection": {
+        "peer_port": 60367,
+        "gateway_port": 5000,
+        "timestamp_utc": "2026-11-16T09:07:39.918+00:00"
+      },
+      "latency_ms": 16.0
+    },
+    {
+      "mode": "plain",
+      "phase": "reset_off",
+      "intended_command": {
+        "command": "set_pump",
+        "value": false
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": false,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        }
+      },
+      "transport": {
+        "mode": "plain",
+        "port": 5000,
+        "tls": null,
+        "cipher": null
+      },
+      "connection": {
+        "peer_port": 60368,
+        "gateway_port": 5000,
+        "timestamp_utc": "2026-11-16T09:07:39.924+00:00"
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "mode": "plain",
+      "phase": "status_before",
+      "intended_command": {
+        "command": "get_status"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": false,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        }
+      },
+      "transport": {
+        "mode": "plain",
+        "port": 5000,
+        "tls": null,
+        "cipher": null
+      },
+      "connection": {
+        "peer_port": 60369,
+        "gateway_port": 5000,
+        "timestamp_utc": "2026-11-16T09:07:39.925+00:00"
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "mode": "plain",
+      "phase": "no_client_certificate",
+      "intended_command": {
+        "command": "set_pump",
+        "value": true
+      },
+      "outcome": "accepted",
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": true,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        }
+      },
+      "transport": {
+        "mode": "plain",
+        "port": 5000,
+        "tls": null,
+        "cipher": null
+      },
+      "connection": {
+        "peer_port": 60370,
+        "gateway_port": 5000,
+        "timestamp_utc": "2026-11-16T09:07:39.925+00:00"
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "mode": "plain",
+      "phase": "status_after",
+      "intended_command": {
+        "command": "get_status"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": true,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        }
+      },
+      "transport": {
+        "mode": "plain",
+        "port": 5000,
+        "tls": null,
+        "cipher": null
+      },
+      "connection": {
+        "peer_port": 60371,
+        "gateway_port": 5000,
+        "timestamp_utc": "2026-11-16T09:07:39.926+00:00"
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "mode": "tls",
+      "phase": "legitimate_on",
+      "intended_command": {
+        "command": "set_pump",
+        "value": true
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": true,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        },
+        "principal": {
+          "identity": "operator",
+          "role": "operator"
+        }
+      },
+      "transport": {
+        "mode": "tls",
+        "port": 5443,
+        "tls": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "connection": {
+        "peer_port": 60372,
+        "gateway_port": 5443,
+        "timestamp_utc": "2026-11-16T09:07:39.927+00:00"
+      },
+      "latency_ms": 16.0
+    },
+    {
+      "mode": "tls",
+      "phase": "reset_off",
+      "intended_command": {
+        "command": "set_pump",
+        "value": false
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": false,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        },
+        "principal": {
+          "identity": "operator",
+          "role": "operator"
+        }
+      },
+      "transport": {
+        "mode": "tls",
+        "port": 5443,
+        "tls": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "connection": {
+        "peer_port": 60373,
+        "gateway_port": 5443,
+        "timestamp_utc": "2026-11-16T09:07:39.936+00:00"
+      },
+      "latency_ms": 0.0
+    },
+    {
+      "mode": "tls",
+      "phase": "status_before",
+      "intended_command": {
+        "command": "get_status"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": false,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        },
+        "principal": {
+          "identity": "operator",
+          "role": "operator"
+        }
+      },
+      "transport": {
+        "mode": "tls",
+        "port": 5443,
+        "tls": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "connection": {
+        "peer_port": 60374,
+        "gateway_port": 5443,
+        "timestamp_utc": "2026-11-16T09:07:39.943+00:00"
+      },
+      "latency_ms": 15.0
+    },
+    {
+      "mode": "tls",
+      "phase": "no_client_certificate",
+      "intended_command": {
+        "command": "set_pump",
+        "value": true
+      },
+      "outcome": "tls_rejected",
+      "response": {
+        "ok": false,
+        "code": "authentication_failed",
+        "error": "PEER_DID_NOT_RETURN_A_CERTIFICATE"
+      },
+      "audit_sequence": 17,
+      "authentication_event": {
+        "session": "0dc802f96ff34d0abbe6d4676cb08fea",
+        "sequence": 17,
+        "timestamp": "2026-11-16T09:07:39.974752+00:00",
+        "event": "authentication_failed",
+        "transport": "tls",
+        "peer_port": 60375,
+        "identity": null,
+        "role": null,
+        "command": null,
+        "authorization": null,
+        "execution": null,
+        "reason": "PEER_DID_NOT_RETURN_A_CERTIFICATE",
+        "fingerprint_sha256": null,
+        "verify_code": null
+      },
+      "connection": {
+        "peer_port": 60375,
+        "gateway_port": 5443,
+        "timestamp_utc": "2026-11-16T09:07:39.952+00:00"
+      }
+    },
+    {
+      "mode": "tls",
+      "phase": "status_after",
+      "intended_command": {
+        "command": "get_status"
+      },
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": false,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        },
+        "principal": {
+          "identity": "operator",
+          "role": "operator"
+        }
+      },
+      "transport": {
+        "mode": "tls",
+        "port": 5443,
+        "tls": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "connection": {
+        "peer_port": 60376,
+        "gateway_port": 5443,
+        "timestamp_utc": "2026-11-16T09:07:39.974+00:00"
+      },
+      "latency_ms": 15.0
+    }
+  ],
+  "final": {
+    "plain": {
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": true,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        }
+      },
+      "transport": {
+        "mode": "plain",
+        "port": 5000,
+        "tls": null,
+        "cipher": null
+      },
+      "connection": {
+        "peer_port": 60371,
+        "gateway_port": 5000,
+        "timestamp_utc": "2026-11-16T09:07:39.926+00:00"
+      },
+      "latency_ms": 0.0
+    },
+    "tls": {
+      "response": {
+        "ok": true,
+        "state": {
+          "pump": false,
+          "temperature_c": 22.0,
+          "pressure_bar": 1.0,
+          "simulation_seconds": 0.0
+        },
+        "principal": {
+          "identity": "operator",
+          "role": "operator"
+        }
+      },
+      "transport": {
+        "mode": "tls",
+        "port": 5443,
+        "tls": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "connection": {
+        "peer_port": 60376,
+        "gateway_port": 5443,
+        "timestamp_utc": "2026-11-16T09:07:39.974+00:00"
+      },
+      "latency_ms": 15.0
+    }
+  },
+  "authentication_event": {
+    "session": "0dc802f96ff34d0abbe6d4676cb08fea",
+    "sequence": 17,
+    "timestamp": "2026-11-16T09:07:39.974752+00:00",
+    "event": "authentication_failed",
+    "transport": "tls",
+    "peer_port": 60375,
+    "identity": null,
+    "role": null,
+    "command": null,
+    "authorization": null,
+    "execution": null,
+    "reason": "PEER_DID_NOT_RETURN_A_CERTIFICATE",
+    "fingerprint_sha256": null,
+    "verify_code": null
+  }
+}
